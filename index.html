@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hritik Dua | Personal Profile</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('profile-theme'); } catch (_) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3e9da;
+      --surface: #fffaf2;
+      --ink: #39271d;
+      --muted: #735b4b;
+      --line: #e4d4c1;
+      --chip: #f5e8d7;
+      --accent: #875233;
+      --shadow: 0 24px 65px #60402424, 0 4px 12px #60402412;
+      --grid: #9d704b14;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #211812;
+      --surface: #302219;
+      --ink: #f6e8d7;
+      --muted: #d1b69e;
+      --line: #513a2b;
+      --chip: #402d20;
+      --accent: #e2ad80;
+      --shadow: 0 24px 65px #0006, 0 4px 12px #0003;
+      --grid: #d8ae8210;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 88px 20px 48px;
+      background-color: var(--page);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s, color .25s;
+    }
+    .theme-toggle {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 100px;
+      padding: 10px 15px;
+      font: inherit;
+      font-size: .875rem;
+      cursor: pointer;
+      transition: transform .2s, background .25s;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .moon, [data-theme="dark"] .sun { display: none; }
+    [data-theme="dark"] .moon { display: block; }
+    .card {
+      width: min(100%, 440px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      animation: arrive .65s ease-out both;
+      transition: box-shadow .25s, background .25s;
+    }
+    .card:hover { box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+    .cover {
+      height: 156px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #563421, #96603e 62%, #c18b61);
+    }
+    .cover svg { position: absolute; width: 100%; height: 100%; inset: 0; }
+    .cover-label {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      color: #f7e4cf;
+      font-size: .68rem;
+      font-weight: 650;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .content { padding: 0 28px 30px; }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 84px;
+      height: 84px;
+      margin-top: -42px;
+      margin-bottom: 15px;
+      border: 4px solid var(--surface);
+      border-radius: 50%;
+      background: linear-gradient(140deg, #e9c79f, #a76e45);
+      color: #432a1c;
+      box-shadow: 0 3px 9px #39271d24;
+      font-family: Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      transition: transform .25s;
+    }
+    .card:hover .avatar { transform: rotate(-5deg); }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.15; letter-spacing: -.045em; }
+    .role { margin: 7px 0 0; color: var(--muted); font-size: 1.05rem; }
+    .skills { margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 12px; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .skill-list li {
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 7px 13px;
+      background: var(--chip);
+      color: var(--ink);
+      font-size: .9rem;
+      transition: transform .2s, border-color .2s;
+    }
+    .skill-list li:hover { transform: translateY(-3px); border-color: var(--accent); }
+    @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) {
+      body { padding: 80px 16px 32px; }
+      .theme-toggle { top: 16px; right: 16px; }
+      .content { padding: 0 22px 24px; }
+      .cover { height: 140px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+    <span id="theme-label">Light mode</span>
+  </button>
+  <main class="card" aria-labelledby="profile-name">
+    <div class="cover" aria-hidden="true">
+      <svg viewBox="0 0 440 156" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#f4d6b5" stroke-opacity=".32" stroke-width="1">
+        <ellipse cx="410" cy="-12" rx="92" ry="78"/><ellipse cx="410" cy="-12" rx="110" ry="94"/>
+        <ellipse cx="410" cy="-12" rx="128" ry="110"/><ellipse cx="410" cy="-12" rx="146" ry="126"/>
+        <ellipse cx="410" cy="-12" rx="164" ry="142"/><ellipse cx="410" cy="-12" rx="182" ry="158"/>
+        <ellipse cx="410" cy="-12" rx="200" ry="174"/><ellipse cx="410" cy="-12" rx="218" ry="190"/>
+      </svg>
+      <span class="cover-label">Personal profile</span>
+    </div>
+    <div class="content">
+      <div class="avatar" aria-hidden="true">HD</div>
+      <h1 id="profile-name">Hritik Dua</h1>
+      <p class="role">Software Engineer</p>
+      <section class="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical skills</h2>
+        <ul class="skill-list">
+          <li>Java</li>
+          <li>Express.js</li>
+          <li>Docker</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    function updateThemeControl() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      label.textContent = dark ? 'Dark mode' : 'Light mode';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    toggle.addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem('profile-theme', theme); } catch (_) {}
+      updateThemeControl();
+    });
+    updateThemeControl();
+  </script>
+</body>
+</html>
